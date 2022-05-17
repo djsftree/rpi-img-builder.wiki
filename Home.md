@@ -2,9 +2,9 @@ Welcome to the rpi-img-builder wiki!
 
 to do list
 
-`
+```
 
-add " isolcpus=3" to cmdline.txt
+add "isolcpus=3" to cmdline.txt
 
 apt install cpufrequtils
 cpufreq-set -g performance
@@ -20,7 +20,7 @@ over_voltage=-4
 over_voltage_sdram=-4
 gpu_mem=16 
 
-
-`
 [ ] check network interfaces
 [ ] first boot script to set EtherCAT conf automagically
+
+```
