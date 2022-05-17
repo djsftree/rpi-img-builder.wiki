@@ -6,21 +6,23 @@ to do list
 
 add "isolcpus=3" to cmdline.txt
 
-apt install cpufrequtils
-cpufreq-set -g performance
-for gov in /sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_governor; do echo "performance" | sudo tee $gov >/dev/null; done
-cat /sys/devices/system/cpu/cpu[0-3]/cpufreq/cpuinfo_cur_freq
 
-config.txt
-arm_freq=800
-sdram_freq=400
-core_freq=400
-gpu_freq=300
-over_voltage=-4
-over_voltage_sdram=-4
-gpu_mem=16 
+Ivestigate LXQT 1.1
 
-[ ] check network interfaces
-[ ] first boot script to set EtherCAT conf automagically
+https://github.com/lxqt/lxqt-build-tools.git
+mkdir build
+cd build
+cmake ../lxqt-build-tools -DCMAKE_INSTALL_PREFIX=/usr
+make
+make install
+
+cd ..
+
+git clone https://github.com/lxqt/lxqt.git
+cd lxqt
+git submodule init
+git submodule update --remote --rebase
+LXQT_PREFIX=/usr ./build_all_cmake_projects.sh
+
 
 ```
