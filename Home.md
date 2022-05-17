@@ -1,10 +1,11 @@
 Welcome to the rpi-img-builder wiki!
 
-
 to do list
 
-```
+add "isolcpus=3" to cmdline.txt
 
+EtherLab keys
+```
 wget -qO - "https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key" | \
   sudo gpg --no-default-keyring --keyring gnupg-ring:/etc/apt/trusted.gpg.d/etherlab.gpg --import
 chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
@@ -12,15 +13,10 @@ chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
 curl -fsSL https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key | \ 
   gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/etherlab.gpg > /dev/null
 chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
-
-
-
-add "isolcpus=3" to cmdline.txt
-
-
+```
 
 Ivestigate LXQT 1.1
-
+```
 apt install build-essential cmake git qtbase5-private-dev libqt5svg5-dev \
 qttools5-dev libqt5x11extras5-dev libpolkit-qt5-1-dev libkf5guiaddons-dev \
 libkf5idletime-dev libkf5screen-dev libkf5windowsystem-dev libkf5solid-dev \
@@ -49,5 +45,6 @@ git submodule init
 git submodule update --remote --rebase
 LXQT_PREFIX=/usr ./build_all.sh
 
+update-mime-database /usr/share/mime && update-desktop-database -q
 
 ```
