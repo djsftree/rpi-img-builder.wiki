@@ -1,10 +1,22 @@
 Welcome to the rpi-img-builder wiki!
 
+
 to do list
 
 ```
 
+wget -qO - "https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key" | \
+  sudo gpg --no-default-keyring --keyring gnupg-ring:/etc/apt/trusted.gpg.d/etherlab.gpg --import
+chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
+
+curl -fsSL https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key | \ 
+  gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/etherlab.gpg > /dev/null
+chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
+
+
+
 add "isolcpus=3" to cmdline.txt
+
 
 
 Ivestigate LXQT 1.1
