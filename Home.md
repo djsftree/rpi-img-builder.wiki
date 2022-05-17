@@ -35,7 +35,7 @@ git clone https://github.com/lxqt/lxqt.git
 cd lxqt
 git submodule init
 git submodule update --remote --rebase
-LXQT_PREFIX=/usr ./build_all_cmake_projects.sh
+LXQT_PREFIX=/usr ./build_all.sh
 
 
 ```
