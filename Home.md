@@ -245,4 +245,44 @@ Traceback (most recent call last):
   File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/glcanon.py", line 19, in <module>
     from minigl import *
 ModuleNotFoundError: No module named 'minigl'
+
+
+apt install -y meson mako
+
+wget https://archive.mesa3d.org/mesa-22.1.1.tar.xz
+tar -xvf mesa-22.1.1.tar.xz
+mkdir -p mesa-22.1.1/build
+cd mesa-22.1.1/build
+
+meson                          \
+  ..                           \
+  --buildtype=release          \
+  -Dvulkan-drivers=            \
+  -Ddri-drivers=               \
+  -Dgallium-vdpau=disabled     \
+  -Dgallium-xvmc=disabled      \
+  -Dgallium-omx=disabled       \
+  -Dgallium-va=disabled        \
+  -Dgallium-xa=disabled        \
+  -Dgallium-nine=false         \
+  -Dgallium-opencl=disabled    \
+  -Dbuild-tests=false          \
+  -Degl=disabled               \
+  -Dgbm=disabled               \
+  -Dglx=gallium-xlib           \
+  -Dplatforms=x11              \
+  -Dglvnd=false                \
+  -Dosmesa=true                \
+  -Dopengl=true                \
+  -Dgles1=disabled             \
+  -Dgles2=disabled             \
+  -Dshared-glapi=enabled       \
+  -Dllvm=enabled               \
+  -Dshared-llvm=enabled        \
+  -Dgallium-drivers=swrast
+
+ninja
+ninja install
+
+
 ```
