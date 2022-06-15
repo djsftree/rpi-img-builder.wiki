@@ -1,50 +1,82 @@
-Welcome to the rpi-img-builder wiki!
-
-to do list
-
-add "isolcpus=3" to cmdline.txt
-
-EtherLab keys
-```
-wget -qO - "https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key" | \
-  sudo gpg --no-default-keyring --keyring gnupg-ring:/etc/apt/trusted.gpg.d/etherlab.gpg --import
-chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
-
-curl -fsSL https://download.opensuse.org/repositories/home:/bone11111:/branches:/science:/EtherLab/Debian_Testing/Release.key | \ 
-  gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/etherlab.gpg > /dev/null
-chmod a+r /etc/apt/trusted.gpg.d/etherlab.gpg
-```
-
-Ivestigate LXQT 1.1
-```
-apt install build-essential cmake git qtbase5-private-dev libqt5svg5-dev \
-qttools5-dev libqt5x11extras5-dev libpolkit-qt5-1-dev libkf5guiaddons-dev \
-libkf5idletime-dev libkf5screen-dev libkf5windowsystem-dev libkf5solid-dev \
-bash libstatgrab-dev libudev-dev libasound2-dev libpulse-dev libsensors4-dev \
-libconfig-dev libmuparser-dev libupower-glib-dev libpolkit-agent-1-dev \
-libpolkit-qt5-1-dev sudo libexif-dev x11-utils libxss-dev libxcursor-dev \
-libxcomposite-dev libxcb-composite0-dev libxcb-damage0-dev libxcb-dpms0-dev \
-libxcb-image0-dev libxcb-screensaver0-dev libxcb-util0-dev libxkbcommon-x11-dev \
-libdbusmenu-qt5-dev libfm-dev libmenu-cache-dev lxmenu-data gtk-update-icon-cache \
-hicolor-icon-theme xdg-utils xdg-user-dirs oxygen-icon-theme openbox-dev \
-libxi-dev xserver-xorg-input-libinput-dev libxcb-randr0-dev libxdamage-dev \
-libjson-glib-dev libx11-xcb-dev libjson-glib-dev libprocps-dev libxtst-dev
-
-https://github.com/lxqt/lxqt-build-tools.git
-mkdir build
-cd build
-cmake ../lxqt-build-tools -DCMAKE_INSTALL_PREFIX=/usr
-make
-make install
-
-cd ..
-
-git clone https://github.com/lxqt/lxqt.git
-cd lxqt
-git submodule init
-git submodule update --remote --rebase
-LXQT_PREFIX=/usr ./build_all.sh
-
-update-mime-database /usr/share/mime && update-desktop-database -q
-
-```
+Traceback (most recent call last):
+  File "/home/cnc/.local/bin/qtpyvcp", line 33, in <module>
+    sys.exit(load_entry_point('qtpyvcp', 'console_scripts', 'qtpyvcp')())
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/__init__.py", line 74, in main
+    run(opts, None)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/__init__.py", line 102, in run
+    load_vcp(opts)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/launcher.py", line 131, in load_vcp
+    if _load_vcp_from_entry_point(vcp, opts):
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/launcher.py", line 181, in _load_vcp_from_entry_point
+    vcp.main(opts)
+  File "/home/cnc/dev/qtpyvcp/video_tests/opengl_test/__init__.py", line 36, in main
+    qtpyvcp.run_vcp(opts, VCP_CONFIG_FILE)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/__init__.py", line 27, in run_vcp
+    run(*args, **kwargs)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/__init__.py", line 129, in run
+    launch_application(opts, config)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/launcher.py", line 78, in launch_application
+    loadWindows(config['windows'])
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/launcher.py", line 228, in loadWindows
+    window = _initialize_object_from_dict(window_dict)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/app/launcher.py", line 208, in _initialize_object_from_dict
+    return obj(*args, **kwargs)
+  File "/home/cnc/dev/qtpyvcp/video_tests/opengl_test/mainwindow.py", line 10, in __init__
+    super(MyMainWindow, self).__init__(*args, **kwargs)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/form_widgets/main_window.py", line 43, in __init__
+    self.loadUi(ui_file)
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/form_widgets/main_window.py", line 102, in loadUi
+    uic.loadUi(ui_file, self)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/__init__.py", line 238, in loadUi
+    return DynamicUILoader(package).loadUi(uifile, baseinstance, resource_suffix)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/Loader/loader.py", line 66, in loadUi
+    return self.parse(filename, resource_suffix)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 1037, in parse
+    actor(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 828, in createUserInterface
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 273, in createWidget
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 503, in createLayout
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 546, in handleItem
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 273, in createWidget
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 503, in createLayout
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 546, in handleItem
+    self.traverseWidgetTree(elem)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 806, in traverseWidgetTree
+    handler(self, child)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 264, in createWidget
+    self.stack.push(self.setupObject(widget_class, parent, elem))
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/uiparser.py", line 228, in setupObject
+    obj = self.factory.createQObject(clsname, name, args, is_attribute)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/objcreator.py", line 100, in createQObject
+    factory = self.findQObjectType(classname)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/objcreator.py", line 125, in findQObjectType
+    w = module.search(classname)
+  File "/usr/lib/python3/dist-packages/PyQt5/uic/Loader/qobjectcreator.py", line 113, in search
+    module = __import__(mname, {}, {}, (cls,))
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/__init__.py", line 1, in <module>
+    from .gcode_backplot import GcodeBackplot
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/gcode_backplot.py", line 30, in <module>
+    from qtpyvcp.widgets.display_widgets.gcode_backplot.qbackplot import QBackPlot
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/qbackplot.py", line 53, in <module>
+    from qtpyvcp.widgets.display_widgets.gcode_backplot import glcanon, glnav
+  File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/glcanon.py", line 19, in <module>
+    from minigl import *
+ModuleNotFoundError: No module named 'minigl'
