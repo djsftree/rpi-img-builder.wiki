@@ -1,3 +1,4 @@
+```
 Traceback (most recent call last):
   File "/home/cnc/.local/bin/qtpyvcp", line 33, in <module>
     sys.exit(load_entry_point('qtpyvcp', 'console_scripts', 'qtpyvcp')())
@@ -80,3 +81,4 @@ Traceback (most recent call last):
   File "/home/cnc/dev/qtpyvcp/qtpyvcp/widgets/display_widgets/gcode_backplot/glcanon.py", line 19, in <module>
     from minigl import *
 ModuleNotFoundError: No module named 'minigl'
+```
